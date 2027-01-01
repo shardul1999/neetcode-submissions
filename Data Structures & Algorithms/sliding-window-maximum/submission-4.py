@@ -1,0 +1,16 @@
+
+from collections import deque
+class Solution:
+    def maxSlidingWindow(self, nums: List[int], k: int) -> List[int]:
+        dq=deque()
+        n=len(nums)
+        l=[]
+        for i in range(n):
+            while dq and nums[dq[-1]]<=nums[i]:
+                dq.pop()
+            if dq and dq[0]<=i-k:
+                dq.popleft()
+            dq.append(i)
+            if i>=min(k-1,n-1):
+                l.append(nums[dq[0]])
+        return l
